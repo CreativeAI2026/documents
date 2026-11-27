@@ -68,16 +68,11 @@
 
 | 装備品 | key |
 | ------ | --- |
-| 蛍光灯 | `fluorescent_light` |
-| 磁石 | `magnet` |
-| ノート | `note` |
-| マイク | `microphone` |
+| 充電器 | `charger` |
+| イヤホン | `earphones` |
+| ボールペン | `pen` |
+| 腕時計 | `watch` |
 | メガネ | `glasses` |
-| 風船 | `balloon` |
-| 懐中時計 | `clock` |
-| 全身タイツ | `full_body_tights` |
-| 傘 | `umbrella` |
-| 帽子 | `hat` |
 
 ### 食材 — `giveItem` の `itemKey`
 
