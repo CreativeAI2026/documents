@@ -199,12 +199,26 @@
 | `background.flash` | 省略可(`色` または `色,秒数`。既定 白・0.4秒) | 画面全体を一瞬光らせて薄れる(雷・被弾)。立ち絵やウィンドウの上に重なる |
 | `background.image` | **必須**(画像キー) または `キー,秒数` | 背景に画像を重ねる(既定 0.5秒でフェードイン)。キーと画像は ConversationView の **Backgrounds** に登録する(Sprite)。消すのは `background.image.clear` |
 | `background.image.clear` | 秒数(省略時 0.5) | 背景画像を消す |
+| `ending.caption` | **必須**(`秒数,題名`) | 画面の右下に題名を出して消す。秒数はフェードイン・フェードアウトを含めた表示時間(0〜30)。題名には `,` を含められる(最初の `,` だけで秒数と分ける)。暗転(`background.black.fill`)の上に重なるので、エンディングの題名に使う。例: `4,END1「CLOSED SPACE, CLOSED MIND」`。表示が終わるまで待つ |
+| `game.title` | — | プレイを打ち切ってタイトルへ戻る(エンディングの締め)。始まったら、それ以降のステップと `nextProgress` は実行されない。**Title シーンから始めたときだけ動く**(Area01 などから直接 Play すると戻れず、警告を出してそのまま続く) |
 | `camera.shake` | 揺れの大きさ(省略時 0.5。小0.2 / 中0.5 / 大1.0) | カメラを揺らす(足音・衝撃)。シーンに `CameraShakeManager` が必要 |
 | `sound.se` | **必須**(音キー) | 効果音を1回鳴らす。キーと音は ConversationView の **Sounds** に登録する(SoundCue は Audio/SoundCue に置いたものを割り当てる) |
 | `sound.bgm` | **必須**(`キー` または `キー,フェード秒`) | BGM を切り替える(既定 1秒でクロスフェード)。キーの登録先は SE と同じ(Sounds) |
 | `sound.bgm.stop` | 秒数(省略時 1) | BGM をフェードアウトして止める |
 
 > この表に無いコマンドは、書いても何も起きない(`camera.` / `background.` で始まるものは取り込みを通るが、動く受け手が無い)。それ以外のコマンド名は取り込み時にエラーになる。
+
+> エンディングの流れの例(スチルを見せたあと、暗転して題名を出し、タイトルへ戻る)。スチルの間は `portrait.left.hide` / `portrait.right.hide` で立ち絵を外す。立ち絵を外すと名前欄が出なくなるので、`portrait` を書かない行には `speaker` を書く。
+> ```jsonc
+> { "kind": "command", "command": "portrait.left.hide" },
+> { "kind": "command", "command": "portrait.right.hide" },
+> { "kind": "command", "command": "background.image", "arg": "end_nt,1.5" },     // スチルを出す
+> { "kind": "line", "speaker": "蓄音機の紳士", "text": "「別の船だとは思えないのです。」" },
+> { "kind": "command", "command": "window.hide" },
+> { "kind": "command", "command": "background.black.fill", "arg": "1.5" },       // 暗転
+> { "kind": "command", "command": "ending.caption", "arg": "4,END1「CLOSED SPACE, CLOSED MIND」" },
+> { "kind": "command", "command": "game.title" }                                 // 暗転のままタイトルへ
+> ```
 
 > 例: 暗い状態から始めて、数行しゃべったあとに背景を見せる。
 > ```jsonc
