@@ -14,40 +14,40 @@
 > 実行時はこのキー**だけ**で立ち絵・立ち位置(左/右)・名前色・タイプ音・表示名が決まる。
 > **表の見出しの名前 = 画面に出る表示名**(`speaker` を書けばそちらが優先される)。
 
-### 主人公 — `hero`
+### アオイ — `aoi`
 
 | # | 表情 | portrait キー |
 | - | ---- | ------------- |
-| 1 | 通常顔 | `hero_normal` |
-| 2 | 笑顔(口角が上がる程度) | `hero_smile` |
-| 3 | 困惑 | `hero_confused` |
-| 4 | 驚き | `hero_surprised` |
-| 5 | 疑問 | `hero_question` |
-| 6 | 怒り・覚悟(眉尻が上がる) | `hero_anger` |
+| 1 | 通常顔 | `aoi_normal` |
+| 2 | 笑顔(口角が上がる程度) | `aoi_smile` |
+| 3 | 困惑 | `aoi_confused` |
+| 4 | 驚き | `aoi_surprised` |
+| 5 | 疑問 | `aoi_question` |
+| 6 | 怒り・覚悟(眉尻が上がる) | `aoi_anger` |
 
-### 儚げな少女 — `girl`
-
-| # | 表情 | portrait キー |
-| - | ---- | ------------- |
-| 1 | 通常顔(立ち絵の顔) | `girl_normal` |
-| 2 | 怯え(涙が浮かぶ程度) | `girl_fear` |
-| 3 | 覚悟 | `girl_resolve` |
-| 4 | 笑顔 | `girl_smile` |
-| 5 | 困り笑い | `girl_wry_smile` |
-| 6 | 驚き | `girl_surprised` |
-
-### ロボ — `robot`
+### スミレ — `sumire`
 
 | # | 表情 | portrait キー |
 | - | ---- | ------------- |
-| 1 | 通常顔 | `robot_normal` |
-| 2 | 思考 | `robot_thinking` |
+| 1 | 通常顔(立ち絵の顔) | `sumire_normal` |
+| 2 | 怯え(涙が浮かぶ程度) | `sumire_fear` |
+| 3 | 覚悟 | `sumire_resolve` |
+| 4 | 笑顔 | `sumire_smile` |
+| 5 | 困り笑い | `sumire_wry_smile` |
+| 6 | 驚き | `sumire_surprised` |
 
-### 蓄音機の紳士 — `gramophone`
+### ハリボテ — `haribote`
 
 | # | 表情 | portrait キー |
 | - | ---- | ------------- |
-| 1 | 通常顔 | `gramophone_normal` |
+| 1 | 通常顔 | `haribote_normal` |
+| 2 | 思考 | `haribote_thinking` |
+
+### 蓄音機 — `tikuonki`
+
+| # | 表情 | portrait キー |
+| - | ---- | ------------- |
+| 1 | 通常顔 | `tikuonki_normal` |
 
 ---
 

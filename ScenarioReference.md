@@ -24,27 +24,27 @@
         // portrait を書かない line = 地の文(ナレーション)。立ち絵も名前欄も出ない
         { "kind": "line", "text": "雨音の向こうで、古いレコードが途切れ途切れに鳴っている。" },
 
-        // speaker を書かなければ、立ち絵定義の表示名(主人公 / 儚げな少女 / ロボ / 蓄音機の紳士)がそのまま出る
-        { "kind": "line", "portrait": "hero_surprised", "text": "……知らない天井だ。ここは駅舎、なのか？" },
-        { "kind": "line", "portrait": "robot_normal",   "text": "覚醒ヲ確認。外傷ナシ。" },
+        // speaker を書かなければ、立ち絵定義の表示名(アオイ / スミレ / ハリボテ / 蓄音機)がそのまま出る
+        { "kind": "line", "portrait": "aoi_surprised", "text": "……知らない天井だ。ここは駅舎、なのか？" },
+        { "kind": "line", "portrait": "haribote_normal",   "text": "覚醒ヲ確認。外傷ナシ。" },
 
         { "kind": "line", "text": "待合室の奥、壊れた照明の下で人影が動いた。" },
 
         // 正体を伏せる: 右の立ち絵を暗く沈め、名前も ？？？ に差し替える
         { "kind": "command", "command": "portrait.right.obscure" },
-        { "kind": "line", "speaker": "？？？", "portrait": "girl_fear",
+        { "kind": "line", "speaker": "？？？", "portrait": "sumire_fear",
           "text": "<whisper>あの……倒れていたあなたを運んだのは、その子です。</whisper>" },
 
         { "kind": "command", "command": "portrait.right.reveal" },   // 明かす
-        { "kind": "line", "portrait": "girl_wry_smile", "text": "ご、ごめんなさい。明るいところが少し苦手で……。" },
+        { "kind": "line", "portrait": "sumire_wry_smile", "text": "ご、ごめんなさい。明るいところが少し苦手で……。" },
 
         { "kind": "battle" },                                    // 戦闘(敵はシーンのトリガーに配線。JSON に敵は書かない)
 
-        { "kind": "command", "command": "portrait.left.jump" },  // 主人公の立ち絵を跳ねさせる
-        { "kind": "line", "portrait": "hero_surprised",
+        { "kind": "command", "command": "portrait.left.jump" },  // アオイの立ち絵を跳ねさせる
+        { "kind": "line", "portrait": "aoi_surprised",
           "text": "<wait=0.25><shake><shout>蓄音機までしゃべるのか……。</shout></shake>でも、敵意はなさそうだ。" },
 
-        { "kind": "line", "portrait": "girl_resolve", "text": "……助けてくれたのね。これで、身を守って。" },
+        { "kind": "line", "portrait": "sumire_resolve", "text": "……助けてくれたのね。これで、身を守って。" },
         { "kind": "giveWeapon", "weaponKey": "scythe", "message": "錆びた鎌を手に入れた。" }, // 武器を渡す → WeaponManager。最初の1本なら武器切替UIが出る。渡すと入手演出(3Dモデル+文)が出る
 
         { "kind": "choice", "flag": "girl_choice", "options": [   // 選んだ値を flags["girl_choice"] に書く
@@ -54,13 +54,13 @@
         // 選択直後に同じflagを読む。選んだ枝だけ実行し、その後は共通のlineへ合流する
         { "kind": "branch", "flag": "girl_choice", "cases": {
             "together": [
-              { "kind": "line", "portrait": "girl_smile", "text": "一緒に行けるなら心強いです。" }
+              { "kind": "line", "portrait": "sumire_smile", "text": "一緒に行けるなら心強いです。" }
             ],
             "alone": [
-              { "kind": "line", "portrait": "girl_wry_smile", "text": "気をつけてくださいね。" }
+              { "kind": "line", "portrait": "sumire_wry_smile", "text": "気をつけてくださいね。" }
             ]
         }},
-        { "kind": "line", "portrait": "hero_normal", "text": "…そうか。" }
+        { "kind": "line", "portrait": "aoi_normal", "text": "…そうか。" }
       ],
       "nextProgress": 6            // 終了時に進行度を 6 へ。5 でなくなるので入り直しても二度と発火しない=1回きり
     },
@@ -76,10 +76,10 @@
         { "kind": "command", "command": "window.show" },
         { "kind": "line", "text": "少女と蓄音機が、ホーム脇の倉庫から旅支度を運んできた。" },
 
-        { "kind": "line", "portrait": "robot_normal", "text": "補給物資ヲ渡ス。受ケ取レ。" },
+        { "kind": "line", "portrait": "haribote_normal", "text": "補給物資ヲ渡ス。受ケ取レ。" },
         { "kind": "giveItem", "itemKey": "apple", "message": "傷のあるりんごを手に入れた。" }, // itemKey で ItemData を引いて1個渡し、入手演出(絵+文)を出す
         { "kind": "giveItem", "itemKey": "umbrella" },   // message 省略 = 「傘を手に入れた。」を自動生成。1ステップ1個なので複数渡すなら並べる
-        { "kind": "line", "portrait": "hero_smile", "text": "助かるよ。" }
+        { "kind": "line", "portrait": "aoi_smile", "text": "助かるよ。" }
       ],
       "nextProgress": 8
     },
@@ -90,7 +90,7 @@
         { "type": "flag", "key": "girl_choice", "value": "together" }   // 「一緒に行く」を選んだ人だけ発火
       ],
       "steps": [
-        { "kind": "line", "portrait": "girl_smile", "text": "ここまで<emphasis>一緒に</emphasis>来られたね。" }
+        { "kind": "line", "portrait": "sumire_smile", "text": "ここまで<emphasis>一緒に</emphasis>来られたね。" }
       ],
       "nextProgress": 9            // 必須。進行度を 9 へ進め、8 でなくなるので二度と発火しない
     },
@@ -101,7 +101,7 @@
         { "type": "hasItem", "itemKey": "mysterious_key" }   // 「謎の鍵」(大事なもの)を所持していれば発火
       ],
       "steps": [
-        { "kind": "line", "portrait": "hero_normal", "text": "この鍵で開きそうだ。" }
+        { "kind": "line", "portrait": "aoi_normal", "text": "この鍵で開きそうだ。" }
       ],
       "nextProgress": 11
     },
@@ -115,10 +115,10 @@
         // conditionsのhasItemは「発火するか」。branchのhasItemは「会話内のどちらの枝を再生するか」
         { "kind": "branch", "hasItem": "card_key",
           "then": [
-            { "kind": "line", "portrait": "hero_normal", "text": "カードキーも手元にある。" }
+            { "kind": "line", "portrait": "aoi_normal", "text": "カードキーも手元にある。" }
           ],
           "else": [
-            { "kind": "line", "portrait": "hero_question", "text": "カードキーを探しておこう。" }
+            { "kind": "line", "portrait": "aoi_question", "text": "カードキーを探しておこう。" }
           ]
         },
         // 所持・未所持のどちらでも共通のlineへ合流し、イベントのnextProgressへ進む
@@ -222,7 +222,7 @@
 > { "kind": "command", "command": "portrait.left.hide" },
 > { "kind": "command", "command": "portrait.right.hide" },
 > { "kind": "command", "command": "background.image", "arg": "end_nt,1.5" },     // スチルを出す
-> { "kind": "line", "speaker": "蓄音機の紳士", "text": "「別の船だとは思えないのです。」" },
+> { "kind": "line", "speaker": "蓄音機", "text": "「別の船だとは思えないのです。」" },
 > { "kind": "command", "command": "window.hide" },
 > { "kind": "command", "command": "background.black.fill", "arg": "1.5" },       // 暗転
 > { "kind": "command", "command": "ending.caption", "arg": "4,END1「CLOSED SPACE, CLOSED MIND」" },
